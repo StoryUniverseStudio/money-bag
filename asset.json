@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "money-bag",
+  "title": "Money bag",
+  "description": "A small sewn canvas money bag for Blender, tied, open or slumped, with a rope cord.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/money-bag",
+  "tags": [
+    "1700s",
+    "1800s",
+    "bag",
+    "canvas",
+    "cloth",
+    "coin",
+    "money",
+    "pouch",
+    "rope",
+    "sack"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/hemp": "1.0.1"
+    },
+    "build": {
+      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/hemp": "1.0.1",
+      "StoryUniverseStudio/rope": "1.0.1"
+    }
+  }
+}
