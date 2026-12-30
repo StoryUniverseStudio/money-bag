@@ -126,6 +126,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.2:** uses the newest [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface). The bags are the same
 - **2.1.1:** uses the newest [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface). The bags are the same
 - **2.1.0:** the tied bag's cord now rests on the cloth. Before, one end hung clear of it and the other cut through a fold. The other two bags are the same
 - **2.0.0:** now built from recipes, one for each, instead of its own scripts. Each one is now in its own file. The bag's modifier is now called **Cloth bag**. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0. It looks the same
