@@ -1,0 +1,46 @@
+{
+  "recipe": 1,
+  "name": "Open money bag",
+  "size": 0.1,
+  "uses": {
+    "canvas": "github:StoryUniverseStudio/canvas",
+    "cloth-bag": "github:StoryUniverseStudio/cloth-bag",
+    "hemp": "github:StoryUniverseStudio/hemp",
+    "rope": "github:StoryUniverseStudio/rope"
+  },
+  "parts": {"Cloth bag": "cloth-bag/Cloth bag", "Rope": "rope/Rope"},
+  "materials": {"Canvas": "canvas/Canvas", "Linen thread": "canvas/Canvas", "Hemp": "hemp/Hemp"},
+  "pieces": [
+    {"name": "bag", "part": "Cloth bag", "settings": {"Resting shape": "Open"}, "materials": {"Cloth": "Canvas", "Thread": "Linen thread"}},
+    {
+      "name": "cord",
+      "path": {
+        "points": [
+          [-0.0492645912, -0.121159352, 0.00150000001],
+          [-0.0296126995, -0.122502171, 0.00150000001],
+          [-0.0137326838, -0.113511898, 0.00150000001],
+          [-0.00213169865, -0.0986317992, 0.00150000001],
+          [0.013748317, -0.0896415263, 0.00150000001],
+          [0.03186436, -0.0926095098, 0.00150000001],
+          [0.0392294712, -0.106953681, 0.00150000001],
+          [0.0310430788, -0.11952281, 0.00150000001],
+          [0.0164309479, -0.117404871, 0.00150000001],
+          [0.0122268545, -0.102971382, 0.00170000002],
+          [0.0148591381, -0.0897683129, 0.00423000008],
+          [0.0238134544, -0.0763866007, 0.00190000003],
+          [0.0414079577, -0.0720931813, 0.00150000001],
+          [0.0620885454, -0.076254122, 0.00150000001],
+          [0.0783114582, -0.0682032183, 0.00150000001],
+          [0.0917911902, -0.0526373312, 0.00150000001],
+          [0.107849844, -0.0499690846, 0.00150000001]
+        ],
+        "resolution": 10,
+        "smooth": true
+      },
+      "part": "Rope",
+      "settings": {"Thickness": 0.0026, "Seed": 3, "Frayed ends": 0.6},
+      "materials": {"Fibre": "Hemp"}
+    }
+  ],
+  "ready_made": [{"name": "Open money bag"}]
+}

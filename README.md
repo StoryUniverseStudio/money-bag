@@ -20,22 +20,15 @@ git clone https://github.com/StoryUniverseStudio/money-bag
 python3 asset-format/asset_tool.py fetch money-bag
 ```
 
-Then append one of these collections from the file you need:
+Then link or append one of these collections:
 
-| Collection | Size of the bag | Faces at Hero | Standard | Background |
-|---|---|---|---|---|
-| Tied money bag | 12 cm wide, 19 cm tall | 853,398 | 50,514 | 1,205 |
-| Open money bag | 13 cm wide, 9 cm tall | 807,138 | 48,402 | 1,115 |
-| Slumped money bag | 12 × 22 cm, 6 cm tall | 807,155 | 48,402 | 1,115 |
+| Collection | File | Size of the bag |
+|---|---|---|
+| Tied money bag | `Tied money bag.blend` | 12 cm wide, 19 cm tall |
+| Open money bag | `Open money bag.blend` | 13 cm wide, 9 cm tall |
+| Slumped money bag | `Slumped money bag.blend` | 12 × 22 cm, 6 cm tall |
 
-| File | For |
-|---|---|
-| `Tied money bag - Hero.blend`, and the same for Open and Slumped | Close-ups |
-| `Money bag - Standard.blend` | Normal shots |
-| `Money bag - Background.blend` | Filling a scene |
-| `Money bag.blend` | Changing the bags |
-
-Where a file has all three, they sit on top of each other, so append just the one you want. Move or turn it with its empty, which is at table level. The cord is a separate object, so you can move or delete it. Made and tested in Blender 5.3. Older versions haven't been tested.
+The files have no scripts inside. Move or turn it with its empty, which is at table level. The cord is a separate object, so you can move or delete it. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ## Filling it
 
@@ -45,7 +38,7 @@ No coins are included. The ones in the picture are [Coin](https://github.com/Sto
 
 ## Changing them
 
-Open `Money bag.blend`, select a bag and change the settings in its **Money bag** modifier:
+Open one of the files, select the bag and change the settings in its **Cloth bag** modifier:
 
 | Setting | What it does |
 |---|---|
@@ -57,7 +50,7 @@ Open `Money bag.blend`, select a bag and change the settings in its **Money bag*
 | Cloth, Thread | The materials |
 | Detail | Hero, Standard or Background |
 
-- **The big folds are saved simulations,** so no setting changes them. For new ones, run `source/drape.py`.
+- **The big folds are saved simulations,** so no setting changes them. They're stored in [Cloth bag](https://github.com/StoryUniverseStudio/cloth-bag).
 - **The cord doesn't follow the bag.** To resize both, scale the empty instead of using **Size**.
 - **The cord has its own settings,** in its **Rope** modifier.
 
@@ -71,6 +64,7 @@ It's a plain bag tied with a loose cord, of a kind that suits the 1700s to the 1
 
 | Part | Repository |
 |---|---|
+| Bag | [Cloth bag](https://github.com/StoryUniverseStudio/cloth-bag) |
 | Cloth and thread | [Canvas](https://github.com/StoryUniverseStudio/canvas) |
 | Cord | [Rope](https://github.com/StoryUniverseStudio/rope) and [Hemp](https://github.com/StoryUniverseStudio/hemp) |
 
@@ -78,11 +72,28 @@ The boards in the pictures are [Wooden board](https://github.com/StoryUniverseSt
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch money-bag --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. Each one is described in its own file, such as `Tied money bag.json`, which lists the parts, their settings and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from them:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch money-bag --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "money-bag/Tied money bag.json" --make adjustable
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "money-bag/Open money bag.json" --make adjustable
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "money-bag/Slumped money bag.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Tied money bag:Standard"`, or leave out `--make` to build everything.
+
+Hero is for close-ups, Standard for normal shots, and Background for filling a scene.
+
+| | Hero | Standard | Background |
+|---|---|---|---|
+| Tied | 853,398 faces | 50,514 | 1,205 |
+| Open | 807,138 faces | 48,402 | 1,115 |
+| Slumped | 807,155 faces | 48,402 | 1,115 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.6.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -104,7 +115,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipes, the parts and the program that builds them, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are from ambientCG, as credited above.
 
@@ -114,4 +125,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from recipes, one for each, instead of its own scripts. Each one is now in its own file. The bag's modifier is now called **Cloth bag**. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0. It looks the same
 - **1.0.0:** first version

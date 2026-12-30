@@ -1,38 +1,52 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "money-bag",
   "title": "Money bag",
   "description": "A small sewn canvas money bag for Blender, tied, open or slumped, with a rope cord.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/money-bag",
-  "tags": [
-    "1700s",
-    "1800s",
-    "bag",
-    "canvas",
-    "cloth",
-    "coin",
-    "money",
-    "pouch",
-    "rope",
-    "sack"
-  ],
+  "tags": ["1700s", "1800s", "bag", "canvas", "cloth", "coin", "money", "pouch", "rope", "sack"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
       "StoryUniverseStudio/canvas": "1.0.1",
-      "StoryUniverseStudio/hemp": "1.0.1"
+      "StoryUniverseStudio/cloth-bag": "1.0.0",
+      "StoryUniverseStudio/hemp": "1.0.1",
+      "StoryUniverseStudio/rope": "1.0.1"
     },
     "build": {
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/cloth-bag": "1.0.0",
       "StoryUniverseStudio/hemp": "1.0.1",
       "StoryUniverseStudio/rope": "1.0.1"
     }
+  },
+  "recipes": ["Tied money bag.json", "Open money bag.json", "Slumped money bag.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Open money bag",
+        "kind": "collection",
+        "file": "Open money bag.blend",
+        "settings": [{"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}]
+      },
+      {
+        "name": "Tied money bag",
+        "kind": "collection",
+        "file": "Tied money bag.blend",
+        "settings": [{"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}]
+      },
+      {
+        "name": "Slumped money bag",
+        "kind": "collection",
+        "file": "Slumped money bag.blend",
+        "settings": [{"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}]
+      }
+    ]
   }
 }

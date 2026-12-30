@@ -1,0 +1,51 @@
+{
+  "recipe": 1,
+  "name": "Slumped money bag",
+  "size": 0.1,
+  "uses": {
+    "canvas": "github:StoryUniverseStudio/canvas",
+    "cloth-bag": "github:StoryUniverseStudio/cloth-bag",
+    "hemp": "github:StoryUniverseStudio/hemp",
+    "rope": "github:StoryUniverseStudio/rope"
+  },
+  "parts": {"Cloth bag": "cloth-bag/Cloth bag", "Rope": "rope/Rope"},
+  "materials": {"Canvas": "canvas/Canvas", "Linen thread": "canvas/Canvas", "Hemp": "hemp/Hemp"},
+  "pieces": [
+    {
+      "name": "bag",
+      "part": "Cloth bag",
+      "settings": {"Resting shape": "Slumped"},
+      "materials": {"Cloth": "Canvas", "Thread": "Linen thread"}
+    },
+    {
+      "name": "cord",
+      "path": {
+        "points": [
+          [-0.0845441446, -0.0965807363, 0.00150000001],
+          [-0.069082953, -0.108785301, 0.00150000001],
+          [-0.0509003177, -0.110331841, 0.00150000001],
+          [-0.0329236798, -0.104601175, 0.00150000001],
+          [-0.0147410454, -0.106147714, 0.00150000001],
+          [-0.00146508194, -0.118826389, 0.00150000001],
+          [-0.00348572037, -0.134823799, 0.00150000001],
+          [-0.017339306, -0.140575156, 0.00150000001],
+          [-0.0282033384, -0.130576521, 0.00150000001],
+          [-0.0235233679, -0.116290234, 0.00170000002],
+          [-0.0138958348, -0.10687957, 0.00423000008],
+          [0.00105036446, -0.100891158, 0.00190000003],
+          [0.0179959796, -0.107282251, 0.00150000001],
+          [0.0327149592, -0.122393556, 0.00150000001],
+          [0.0506501906, -0.124909006, 0.00150000001],
+          [0.0705646574, -0.119673155, 0.00150000001],
+          [0.0853250399, -0.126538351, 0.00150000001]
+        ],
+        "resolution": 10,
+        "smooth": true
+      },
+      "part": "Rope",
+      "settings": {"Thickness": 0.0026, "Seed": 3, "Frayed ends": 0.6},
+      "materials": {"Fibre": "Hemp"}
+    }
+  ],
+  "ready_made": [{"name": "Slumped money bag"}]
+}
