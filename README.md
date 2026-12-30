@@ -51,7 +51,7 @@ Open one of the files, select the bag and change the settings in its **Cloth bag
 | Detail | Hero, Standard or Background |
 
 - **The big folds are saved simulations,** so no setting changes them. They're stored in [Cloth bag](https://github.com/StoryUniverseStudio/cloth-bag).
-- **The cord doesn't follow the bag.** To resize both, scale the empty instead of using **Size**.
+- **The loose ends of the tied bag's cord follow the cloth,** but the knot and the turns round the neck don't. To resize everything, scale the empty instead of using **Size**.
 - **The cord has its own settings,** in its **Rope** modifier.
 
 ![Close-up of the tied neck at Hero detail](images/close-up.jpg)
@@ -67,6 +67,7 @@ It's a plain bag tied with a loose cord, of a kind that suits the 1700s to the 1
 | Bag | [Cloth bag](https://github.com/StoryUniverseStudio/cloth-bag) |
 | Cloth and thread | [Canvas](https://github.com/StoryUniverseStudio/canvas) |
 | Cord | [Rope](https://github.com/StoryUniverseStudio/rope) and [Hemp](https://github.com/StoryUniverseStudio/hemp) |
+| How the tied cord lies on the cloth | [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) |
 
 The boards in the pictures are [Wooden board](https://github.com/StoryUniverseStudio/wooden-board) with [Aged pine](https://github.com/StoryUniverseStudio/wood-pine-aged).
 
@@ -125,5 +126,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the tied bag's cord now rests on the cloth. Before, one end hung clear of it and the other cut through a fold. The other two bags are the same
 - **2.0.0:** now built from recipes, one for each, instead of its own scripts. Each one is now in its own file. The bag's modifier is now called **Cloth bag**. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0. It looks the same
 - **1.0.0:** first version

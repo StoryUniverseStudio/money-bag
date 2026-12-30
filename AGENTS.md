@@ -18,7 +18,7 @@ One small sewn bag in three resting shapes, each with a cord. `README.md` explai
 - **Origin:** each has an empty with the same name, under the middle of the coins, at table level. Every piece is its child.
 - **Direction:** the front, with the knot, faces -Y. The slumped bag's mouth is towards +Y.
 - **Objects:** `<collection>, bag` and `<collection>, cord`.
-- **Nothing is automatic between pieces.** There are no drivers, constraints or physics.
+- **Only the tied bag's cord looks at another piece.** Lay on surface fits its loose ends to the bag. There are no drivers, constraints or physics.
 - **Attributes:** `grime`, `tone`, `cavity` and `wear`, all on points, 0 to 1.
 - **UVs:** `UVMap`, where 1 unit is 1 metre of cloth when **Weave** is 1.
 

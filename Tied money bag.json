@@ -6,9 +6,10 @@
     "canvas": "github:StoryUniverseStudio/canvas",
     "cloth-bag": "github:StoryUniverseStudio/cloth-bag",
     "hemp": "github:StoryUniverseStudio/hemp",
+    "lay-on-surface": "github:StoryUniverseStudio/lay-on-surface",
     "rope": "github:StoryUniverseStudio/rope"
   },
-  "parts": {"Cloth bag": "cloth-bag/Cloth bag", "Rope": "rope/Rope"},
+  "parts": {"Cloth bag": "cloth-bag/Cloth bag", "Lay on surface": "lay-on-surface/Lay on surface", "Rope": "rope/Rope"},
   "materials": {"Canvas": "canvas/Canvas", "Linen thread": "canvas/Canvas", "Hemp": "hemp/Hemp"},
   "pieces": [
     {"name": "bag", "part": "Cloth bag", "materials": {"Cloth": "Canvas", "Thread": "Linen thread"}},
@@ -21,7 +22,8 @@
           [-0.0191581156, -0.0458129682, 0.0816470012],
           [-0.0130106658, -0.0433690064, 0.0936470032],
           [-0.00687480066, -0.0328796506, 0.105646998],
-          [-0.00749996444, -0.0172379203, 0.116146997],
+          [-0.0072, -0.0296, 0.1105],
+          [-0.0072, -0.0262, 0.1158],
           [-0.00449996442, -0.0195779204, 0.122647002],
           [-0.00249996432, -0.01853792, 0.128147006],
           [-0.00119996432, -0.0156779196, 0.129446998],
@@ -105,9 +107,17 @@
         "resolution": 10,
         "smooth": true
       },
-      "part": "Rope",
-      "settings": {"Thickness": 0.0026, "Seed": 3, "Frayed ends": 0.6},
-      "materials": {"Fibre": "Hemp"}
+      "part": "Lay on surface",
+      "settings": {
+        "Surface": {"piece": "bag"},
+        "Lift": 0.0013,
+        "Reach": 0.006,
+        "Tightness": 10,
+        "Spacing": 0.001,
+        "Keep from": 0.067,
+        "Keep to": 0.318
+      },
+      "then": [{"part": "Rope", "settings": {"Thickness": 0.0026, "Seed": 3, "Frayed ends": 0.6, "Fibre": {"material": "Hemp"}}}]
     }
   ],
   "ready_made": [{"name": "Tied money bag"}]
